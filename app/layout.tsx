@@ -1,24 +1,30 @@
-
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "Jan te Winkel - Portfolio",
-  description: "Portfolio & CV",
+  title: "Jan te Winkel, desarrollador full stack",
+  description:
+    "Desarrollador full stack en Venezuela. Creé y opero Cuota Clara, un sistema de condominios con recibos en USD y Bs a tasa BCV.",
+  openGraph: {
+    title: "Jan te Winkel, desarrollador full stack",
+    description:
+      "Creé y opero Cuota Clara: de la interfaz a la base de datos, el despliegue y la seguridad.",
+    locale: "es_VE",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -27,22 +33,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-
-    <html lang="en">
-
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
-        <Navbar />
-        {children}
+    <html lang="es" suppressHydrationWarning>
+      <body className={`${schibsted.variable} ${plexMono.variable}`}>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          {children}
         </ThemeProvider>
       </body>
     </html>
-
   );
 }

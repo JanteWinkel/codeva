@@ -1,18 +1,25 @@
-import HeroBanner from "@/components/banner/hero-banner";
-import Contact from "@/components/contact/contact";
-import Footer from "@/components/footer/footer";
-import Perfil from "@/components/perfil/perfil";
-import ProjectsComponent from "@/components/proyectos/page";
+import Encabezado from "@/components/site/encabezado";
+import Inicio from "@/components/site/inicio";
+import CuotaClara from "@/components/site/cuota-clara";
+import Trabajos from "@/components/site/trabajos";
+import Trayectoria from "@/components/site/trayectoria";
+import Habilidades from "@/components/site/habilidades";
+import Contacto from "@/components/site/contacto";
+import Pie from "@/components/site/pie";
 
 export default function Home() {
   return (
-    <main>
-      <HeroBanner />
-       <Perfil />
-       <ProjectsComponent />
-       <Contact />
-
-       <Footer />
-    </main>
+    <>
+      <Encabezado />
+      <main>
+        <Inicio />
+        <CuotaClara />
+        <Trabajos />
+        <Trayectoria />
+        <Habilidades />
+        <Contacto />
+      </main>
+      <Pie />
+    </>
   );
 }
