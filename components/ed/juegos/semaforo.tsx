@@ -39,6 +39,8 @@ export default function Semaforo() {
 
   useEffect(() => {
     const guardado = Number(localStorage.getItem(CLAVE));
+    // Se lee después de montar para que el HTML del servidor y del navegador coincidan
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (guardado > 0) setMejor(guardado);
     return limpiar;
   }, []);

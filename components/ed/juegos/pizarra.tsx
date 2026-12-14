@@ -170,10 +170,12 @@ export default function Pizarra() {
     const camino = trazo.current!;
     const largo = camino.getTotalLength();
     const duracion = reducir ? 1 : Math.min(1700, 320 + largo * 2.1);
-    const inicio = performance.now();
+    // El reloj arranca en el primer fotograma de la animación
+    let inicio = -1;
     let paradaRevisada = false;
 
     const paso = (t: number) => {
+      if (inicio < 0) inicio = t;
       const k = Math.min((t - inicio) / duracion, 1);
       const s = largo * (1 - (1 - k) ** 2);
       const p = camino.getPointAtLength(s);
