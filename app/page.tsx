@@ -1,26 +1,23 @@
-import Encabezado from "@/components/site/encabezado";
-import Inicio from "@/components/site/inicio";
-import Garaje from "@/components/site/garaje";
-import Equipo from "@/components/site/equipo";
-import Travesia from "@/components/site/travesia";
-import Fuera from "@/components/site/fuera";
-import Contacto from "@/components/site/contacto";
-import Pie from "@/components/site/pie";
-import { ProveedorPartida } from "@/components/site/partida";
+import Cabecera from "@/components/ed/cabecera";
+import Portada from "@/components/ed/portada";
+import Trabajo from "@/components/ed/trabajo";
+import Trayectoria from "@/components/ed/trayectoria";
+import Fuera from "@/components/ed/fuera";
+import Contacto from "@/components/ed/contacto";
+import Pie from "@/components/ed/pie";
 
 export default function Home() {
   return (
-    <ProveedorPartida>
-      <Encabezado />
+    <>
+      <Cabecera />
       <main>
-        <Inicio />
-        <Garaje />
-        <Equipo />
-        <Travesia />
+        <Portada />
+        <Trabajo />
+        <Trayectoria />
         <Fuera />
         <Contacto />
       </main>
       <Pie />
-    </ProveedorPartida>
+    </>
   );
 }

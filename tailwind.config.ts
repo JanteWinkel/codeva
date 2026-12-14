@@ -11,21 +11,29 @@ export default {
   theme: {
     extend: {
       colors: {
-        noche: canal("noche"),
-        panel: canal("panel"),
-        "panel-alto": canal("panel-alto"),
-        texto: canal("texto"),
-        "texto-suave": canal("texto-suave"),
-        rojo: canal("rojo"),
+        // Edición
+        fondo: canal("fondo"),
+        superficie: canal("superficie"),
+        marfil: canal("marfil"),
+        suave: canal("suave"),
+        acento: canal("acento"),
+        // Heredados por las piezas de "fuera del código" y el mapa
+        noche: canal("fondo"),
+        panel: canal("superficie"),
+        "panel-alto": canal("superficie-alta"),
+        texto: canal("marfil"),
+        "texto-suave": canal("suave"),
+        rojo: canal("acento"),
         amarillo: canal("amarillo"),
         pergamino: canal("pergamino"),
         tinta: canal("tinta"),
         linea: canal("linea"),
       },
       fontFamily: {
-        sans: ["var(--font-barlow)", "system-ui", "sans-serif"],
-        display: ["var(--font-shoulders)", "Impact", "sans-serif"],
-        hud: ["var(--font-hud)", "ui-monospace", "monospace"],
+        sans: ["var(--font-hanken)", "system-ui", "sans-serif"],
+        display: ["var(--font-fraunces)", "Georgia", "serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        hud: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
     },
   },

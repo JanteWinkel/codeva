@@ -1,25 +1,26 @@
 import type { Metadata } from "next";
-import { Barlow, Big_Shoulders_Display, Chakra_Petch } from "next/font/google";
+import { Fraunces, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const shoulders = Big_Shoulders_Display({
-  variable: "--font-shoulders",
+// Títulos: serif variable con carácter (los ejes se animan en el titular del inicio)
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
-});
-
-const barlow = Barlow({
-  variable: "--font-barlow",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
+  axes: ["SOFT", "WONK", "opsz"],
 });
 
-// Letra de HUD: marcadores, teclas, dinero y tiempos
-const hud = Chakra_Petch({
-  variable: "--font-hud",
+// Texto: grotesca limpia
+const hanken = Hanken_Grotesk({
+  variable: "--font-hanken",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+});
+
+// Datos: fechas, índices, cifras
+const mono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
 });
 
 export const metadata: Metadata = {
@@ -41,7 +42,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body className={`${shoulders.variable} ${barlow.variable} ${hud.variable}`}>{children}</body>
+      <body className={`${fraunces.variable} ${hanken.variable} ${mono.variable}`}>{children}</body>
     </html>
   );
 }
