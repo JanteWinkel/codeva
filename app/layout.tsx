@@ -1,27 +1,34 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Schibsted_Grotesk } from "next/font/google";
+import { Barlow, Big_Shoulders_Display, Chakra_Petch } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
 
-const schibsted = Schibsted_Grotesk({
-  variable: "--font-schibsted",
+const shoulders = Big_Shoulders_Display({
+  variable: "--font-shoulders",
   subsets: ["latin"],
+  weight: ["600", "700", "800", "900"],
 });
 
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
+const barlow = Barlow({
+  variable: "--font-barlow",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+});
+
+// Letra de HUD: marcadores, teclas, dinero y tiempos
+const hud = Chakra_Petch({
+  variable: "--font-hud",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {
   title: "Jan te Winkel, desarrollador full stack",
   description:
-    "Desarrollador full stack en Venezuela. Creé y opero Cuota Clara, un sistema de condominios con recibos en USD y Bs a tasa BCV.",
+    "Desarrollador full stack desde la Isla de Margarita. Apps web y móviles de punta a punta: interfaz, API, base de datos y despliegue.",
   openGraph: {
     title: "Jan te Winkel, desarrollador full stack",
-    description:
-      "Creé y opero Cuota Clara: de la interfaz a la base de datos, el despliegue y la seguridad.",
+    description: "Apps web y móviles de punta a punta, desde la Isla de Margarita.",
     locale: "es_VE",
     type: "website",
   },
@@ -33,12 +40,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" suppressHydrationWarning>
-      <body className={`${schibsted.variable} ${plexMono.variable}`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          {children}
-        </ThemeProvider>
-      </body>
+    <html lang="es">
+      <body className={`${shoulders.variable} ${barlow.variable} ${hud.variable}`}>{children}</body>
     </html>
   );
 }
