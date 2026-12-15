@@ -1,8 +1,28 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 
 type Tramo = { texto: string; cursiva?: boolean; acento?: boolean };
+
+/**
+ * Agrupa las letras por palabra aunque crucen tramos, para que la puntuación
+ * ("servidor" + ".") nunca se separe de su palabra al partir la línea.
+ */
+function palabras(linea: Tramo[]) {
+  const salida: { c: string; tramo: Tramo }[][] = [];
+  let actual: { c: string; tramo: Tramo }[] | null = null;
+  for (const tramo of linea) {
+    for (const c of tramo.texto) {
+      if (/\s/.test(c)) {
+        actual = null;
+        continue;
+      }
+      if (!actual) salida.push((actual = []));
+      actual.push({ c, tramo });
+    }
+  }
+  return salida;
+}
 
 const BASE = 330;
 const MAX = 720;
@@ -87,26 +107,27 @@ export default function TitularVivo({ lineas, className }: { lineas: Tramo[][]; 
   return (
     <h1 ref={caja} className={className} aria-label={textoPlano}>
       {lineas.map((linea, i) => (
-        <span key={i} className={`block ${i === 1 ? "pl-[9vw] lg:pl-[14vw]" : ""}`} aria-hidden="true">
-          {linea.map((tramo, j) =>
-            tramo.texto.split(/(\s+)/).map((palabra, k) =>
-              /^\s+$/.test(palabra) ? (
-                " "
-              ) : (
-                <span key={`${j}-${k}`} className={`inline-block whitespace-nowrap ${tramo.cursiva ? "italic" : ""} ${tramo.acento ? "text-acento" : ""}`}>
-                  {[...palabra].map((c, m) => (
-                    <span
-                      key={m}
-                      data-l
-                      className="inline-block transition-[font-variation-settings] duration-200 ease-out"
-                    >
-                      {c}
-                    </span>
-                  ))}
-                </span>
-              ),
-            ),
-          )}
+        <span
+          key={i}
+          className={`block sm:whitespace-nowrap ${i === 1 ? "pl-[0.6em] sm:pl-[0.8em] lg:pl-[1.3em]" : ""}`}
+          aria-hidden="true"
+        >
+          {palabras(linea).map((palabra, k) => (
+            <Fragment key={k}>
+              {k > 0 && " "}
+              <span className="inline-block whitespace-nowrap">
+                {palabra.map(({ c, tramo }, m) => (
+                  <span
+                    key={m}
+                    data-l
+                    className={`inline-block transition-[font-variation-settings] duration-200 ease-out ${tramo.cursiva ? "italic" : ""} ${tramo.acento ? "text-acento" : ""}`}
+                  >
+                    {c}
+                  </span>
+                ))}
+              </span>
+            </Fragment>
+          ))}
         </span>
       ))}
     </h1>

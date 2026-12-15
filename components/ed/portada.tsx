@@ -26,7 +26,7 @@ export default function Portada() {
         </div>
 
         <TitularVivo
-          className="titular mt-[8vh] text-[clamp(3.6rem,10.8vw,11.5rem)]"
+          className="titular mt-[8vh] text-[clamp(3.6rem,10.2vw,10.4rem)]"
           lineas={[
             [{ texto: "Del primer píxel" }],
             [{ texto: "al último " }, { texto: "servidor", cursiva: true }, { texto: ".", acento: true }],
