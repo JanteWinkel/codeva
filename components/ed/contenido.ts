@@ -104,7 +104,7 @@ export const proyectos: Proyecto[] = [
     rol: "Freelance",
     anios: "2024",
     imagen: capTerrazas,
-    alt: "Portal del condominio Terrazas de Vista Azul con una campaña de recaudación",
+    alt: "Portada del portal de Terrazas de Vista Azul con una foto del conjunto y las montañas de fondo",
     problema:
       "Conectar a los propietarios de un condominio con su administración en un solo sitio.",
     ejecucion:
